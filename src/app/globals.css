@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-montserrat), sans-serif;
+  
+  --color-gold: #d4af37;
+  --color-gold-hover: #f3dc8c;
+  --color-gold-dark: #aa7c11;
+  --color-luxury-bg: #0a0a0a;
+  --color-luxury-card: #121212;
+  --color-luxury-gray: #1a1a1a;
+  --color-luxury-border: rgba(255, 255, 255, 0.08);
+  --color-luxury-gold-border: rgba(212, 175, 55, 0.15);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+  border: 2px solid #0a0a0a;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Elegant Text Shadows & Gradients */
+.gold-text-glow {
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #d4af37 0%, #f3dc8c 50%, #aa7c11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-bg-gradient {
+  background: linear-gradient(135deg, #aa7c11 0%, #d4af37 50%, #f3dc8c 100%);
+}
+
+/* Animate Counter transition */
+.counter-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom styles for Google Map iframe */
+.map-container iframe {
+  filter: invert(90%) hue-rotate(180deg) grayscale(100%) contrast(90%);
 }
