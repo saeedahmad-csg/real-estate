@@ -1,4 +1,4 @@
-# 🏡 Elite Homes Realty
+# 🏡 Elite Homes
 
 A premium, fully responsive luxury real estate website designed for modern real estate agencies, property consultants, and luxury home developers. Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion, the website showcases premium properties, professional agents, market insights, and elegant animations with a modern user experience.
 
