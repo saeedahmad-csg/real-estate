@@ -32,12 +32,12 @@ export default function Button({
   };
 
   const variantStyles = {
-    gold: "bg-gold text-luxury-bg border border-gold hover:bg-gold-hover hover:border-gold-hover shadow-lg hover:shadow-gold/20 font-bold",
+    gold: "bg-charcoal text-white border border-charcoal hover:bg-bronze hover:border-bronze shadow-md font-bold transition-all duration-300",
     outline:
-      "bg-transparent text-white border border-white/20 hover:border-gold hover:text-gold hover:shadow-lg hover:shadow-gold/10",
+      "bg-transparent text-charcoal border border-charcoal/30 hover:border-bronze hover:text-bronze transition-all duration-300",
     glass:
-      "bg-white/5 backdrop-blur-md text-white border border-white/10 hover:bg-white/10 hover:border-gold/50 hover:text-gold",
-    text: "bg-transparent text-white hover:text-gold px-0 py-0 border-none",
+      "bg-white/45 backdrop-blur-md text-charcoal border border-luxury-border hover:bg-white/80 hover:border-bronze hover:text-bronze transition-all duration-300",
+    text: "bg-transparent text-charcoal hover:text-bronze px-0 py-0 border-none transition-all duration-300",
   };
 
   return (

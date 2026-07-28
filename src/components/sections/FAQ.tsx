@@ -52,21 +52,18 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-24 bg-[#0A0A0A] relative overflow-hidden font-sans">
-      {/* Background radial gold glow */}
-      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] rounded-full bg-gold/5 blur-[150px] pointer-events-none" />
-
+    <section id="faq" className="py-24 bg-white border-b border-luxury-border relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Title Block */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-gold text-xs tracking-[0.25em] uppercase font-semibold">
+          <span className="text-bronze text-xs tracking-[0.25em] uppercase font-semibold">
             INFORMATION HUB
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-white">
-            Frequently Asked <span className="italic font-normal gold-gradient">Questions</span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-charcoal">
+            Frequently Asked <span className="italic font-normal text-bronze">Questions</span>
           </h2>
-          <div className="w-16 h-[1px] bg-gold mx-auto mt-4" />
-          <p className="text-white/60 text-sm font-light leading-relaxed">
+          <div className="w-12 h-[1px] bg-bronze mx-auto mt-4" />
+          <p className="text-luxury-text-secondary text-sm font-light leading-relaxed">
             Everything you need to know about purchasing and managing world-class estates through our brokerage.
           </p>
         </div>

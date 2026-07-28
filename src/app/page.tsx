@@ -91,7 +91,7 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Custom Gold Splash Screen Loader */}
+      {/* 1. Custom Bronze Splash Screen Loader */}
       <AnimatePresence mode="wait">
         {loading && (
           <motion.div
@@ -99,7 +99,7 @@ export default function Home() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="fixed inset-0 z-50 bg-[#0A0A0A] flex flex-col justify-center items-center font-serif text-white"
+            className="fixed inset-0 z-50 bg-[#FAF9F8] flex flex-col justify-center items-center font-serif text-charcoal"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -107,18 +107,18 @@ export default function Home() {
               transition={{ duration: 1, ease: "easeOut" }}
               className="space-y-4 text-center"
             >
-              <h1 className="text-3xl sm:text-5xl tracking-[0.25em] font-extrabold text-white">
-                ELITE <span className="text-gold">HOMES</span>
+              <h1 className="text-3xl sm:text-5xl tracking-[0.25em] font-extrabold text-charcoal">
+                ELITE <span className="text-bronze">HOMES</span>
               </h1>
-              <div className="h-[2px] w-24 bg-gold mx-auto overflow-hidden relative">
+              <div className="h-[2px] w-24 bg-bronze mx-auto overflow-hidden relative">
                 <motion.div
                   initial={{ left: "-100%" }}
                   animate={{ left: "100%" }}
                   transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                  className="absolute inset-y-0 w-1/2 bg-white"
+                  className="absolute inset-y-0 w-1/2 bg-charcoal"
                 />
               </div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-white/50 font-sans">
+              <p className="text-[10px] tracking-[0.3em] uppercase text-luxury-text-secondary font-sans font-light">
                 Legacies of Luxury
               </p>
             </motion.div>
@@ -170,7 +170,7 @@ export default function Home() {
             {/* Frequently Asked Questions */}
             <FAQ />
 
-            {/* Dark Styled Map and Contact Forms */}
+            {/* Architectural Map and Contact Forms */}
             <Contact />
           </main>
 

@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${montserrat.variable} h-full scroll-smooth antialiased dark`}
+      className={`${playfair.variable} ${montserrat.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0A0A0A] text-white font-sans selection:bg-[#D4AF37]/30 selection:text-[#D4AF37]">
+      <body className="min-h-full flex flex-col bg-luxury-bg text-charcoal selection:bg-bronze/30 selection:text-bronze">
         {children}
       </body>
     </html>

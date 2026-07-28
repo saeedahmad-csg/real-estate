@@ -46,23 +46,20 @@ export default function Insights() {
   ];
 
   return (
-    <section id="insights" className="py-24 bg-[#0A0A0A] relative overflow-hidden font-sans">
-      {/* Background radial gold glow */}
-      <div className="absolute bottom-1/3 left-0 w-[500px] h-[500px] rounded-full bg-gold/5 blur-[150px] pointer-events-none" />
-
+    <section id="insights" className="py-24 bg-[#FAF9F8] border-b border-luxury-border relative font-sans overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Title Block */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
           <div className="space-y-3">
-            <span className="text-gold text-xs tracking-[0.25em] uppercase font-semibold">
+            <span className="text-bronze text-xs tracking-[0.25em] uppercase font-semibold">
               MARKET INTELLIGENCE
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-white">
-              Luxury Real Estate <span className="italic font-normal gold-gradient">Insights</span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-charcoal">
+              Luxury Real Estate <span className="italic font-normal text-bronze">Insights</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-white/50 text-xs sm:text-sm font-light leading-relaxed">
+          <p className="max-w-md text-luxury-text-secondary text-xs sm:text-sm font-light leading-relaxed">
             Stay informed with our private client market briefs, architectural guides, and wealth preservation reports published by our global research council.
           </p>
         </div>
@@ -76,10 +73,10 @@ export default function Insights() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-              className="group bg-[#121212] border border-white/5 overflow-hidden flex flex-col justify-between hover:border-gold/30 hover:shadow-2xl hover:shadow-gold/5 transition-all duration-500"
+              className="group bg-white border border-luxury-border rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-bronze/30 transition-all duration-500"
             >
               {/* Image Header */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/5">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-luxury-border">
                 <img
                   src={art.image}
                   alt={art.title}
@@ -87,7 +84,7 @@ export default function Insights() {
                 />
                 
                 {/* Category Badge */}
-                <span className="absolute top-4 left-4 px-3 py-1 bg-luxury-bg/85 backdrop-blur-md border border-gold/30 text-gold text-[9px] tracking-widest uppercase font-semibold">
+                <span className="absolute top-4 left-4 px-3 py-1 bg-white/95 border border-luxury-border text-bronze text-[9px] tracking-widest uppercase font-semibold">
                   {art.category}
                 </span>
               </div>
@@ -96,31 +93,31 @@ export default function Insights() {
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
                   {/* Meta stats */}
-                  <div className="flex items-center space-x-4 text-[10px] text-white/40 uppercase tracking-widest">
+                  <div className="flex items-center space-x-4 text-[10px] text-luxury-text-secondary uppercase tracking-widest">
                     <span className="flex items-center">
-                      <Calendar className="w-3.5 h-3.5 text-gold mr-1.5" />
+                      <Calendar className="w-3.5 h-3.5 text-bronze mr-1.5" />
                       {art.date}
                     </span>
                     <span className="flex items-center">
-                      <Clock className="w-3.5 h-3.5 text-gold mr-1.5" />
+                      <Clock className="w-3.5 h-3.5 text-bronze mr-1.5" />
                       {art.readTime}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-serif text-lg sm:text-xl text-white group-hover:text-gold transition-colors duration-300 line-clamp-2 leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl text-charcoal group-hover:text-bronze transition-colors duration-300 line-clamp-2 leading-snug">
                     {art.title}
                   </h3>
 
                   {/* Excerpt */}
-                  <p className="text-white/60 text-xs sm:text-sm font-sans font-light leading-relaxed line-clamp-3">
+                  <p className="text-luxury-text-secondary text-xs sm:text-sm font-sans font-light leading-relaxed line-clamp-3">
                     {art.excerpt}
                   </p>
                 </div>
 
                 {/* Call-to-action link */}
-                <div className="pt-4 border-t border-white/5">
-                  <span className="inline-flex items-center text-xs uppercase tracking-widest text-gold group-hover:text-gold-hover transition-colors duration-300 font-semibold cursor-pointer">
+                <div className="pt-4 border-t border-luxury-border">
+                  <span className="inline-flex items-center text-xs uppercase tracking-widest text-bronze group-hover:text-bronze-hover transition-colors duration-300 font-semibold cursor-pointer">
                     Read Article
                     <ArrowRight className="w-3.5 h-3.5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

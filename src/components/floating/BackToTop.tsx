@@ -36,7 +36,7 @@ export default function BackToTop() {
           onClick={scrollToTop}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-6 right-6 z-40 p-4 bg-luxury-bg/95 hover:bg-gold hover:text-luxury-bg text-gold border border-gold/30 rounded-full shadow-2xl backdrop-blur-md transition-colors duration-300 cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 p-4 bg-white hover:bg-bronze hover:text-white text-bronze border border-bronze/30 rounded-full shadow-lg backdrop-blur-md transition-colors duration-300 cursor-pointer"
           aria-label="Back to top"
         >
           <ChevronUp className="w-5 h-5" />

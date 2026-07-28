@@ -27,29 +27,26 @@ export default function Featured({
       : properties.filter((p) => p.type.toLowerCase() === activeTab.toLowerCase());
 
   return (
-    <section id="featured" className="py-24 bg-[#0A0A0A] font-sans relative">
-      {/* Background soft glow */}
-      <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-gold/5 blur-[150px] pointer-events-none" />
-
+    <section id="featured" className="py-24 bg-white border-b border-luxury-border font-sans relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Title Block */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
           <div className="space-y-3">
-            <span className="text-gold text-xs tracking-[0.25em] uppercase font-semibold">
+            <span className="text-bronze text-xs tracking-[0.25em] uppercase font-semibold">
               FEATURED PORTFOLIO
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-white">
-              Exceptional <span className="italic font-normal gold-gradient">Properties</span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-charcoal">
+              Exceptional <span className="italic font-normal text-bronze">Properties</span>
             </h2>
           </div>
           
-          <p className="max-w-md text-white/50 text-xs sm:text-sm font-light leading-relaxed">
+          <p className="max-w-md text-luxury-text-secondary text-xs sm:text-sm font-light leading-relaxed">
             Explore our curated catalog of premier real estate listings. Every home is vetted by our private council to assure elite structural and design criteria.
           </p>
         </div>
 
         {/* Categories Tab Navigation */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-white/5 pb-4 mb-10 overflow-x-auto scrollbar-none">
+        <div className="flex flex-wrap items-center gap-2 border-b border-luxury-border pb-4 mb-10 overflow-x-auto scrollbar-none">
           {tabs.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -57,14 +54,14 @@ export default function Featured({
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`relative px-5 py-2.5 text-xs sm:text-sm uppercase tracking-widest transition-colors duration-300 cursor-pointer ${
-                  isActive ? "text-gold font-semibold" : "text-white/60 hover:text-white"
+                  isActive ? "text-bronze font-semibold" : "text-luxury-text-secondary hover:text-charcoal"
                 }`}
               >
                 {tab}
                 {isActive && (
                   <motion.div
                     layoutId="activeTabUnderline"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-gold"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-bronze"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
@@ -99,10 +96,10 @@ export default function Featured({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-white/5 border border-white/5"
+                className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-luxury-bg border border-luxury-border rounded-2xl"
               >
-                <p className="font-serif text-lg sm:text-xl text-white/70 mb-2">No Properties Found</p>
-                <p className="text-xs text-white/40 max-w-sm">
+                <p className="font-serif text-lg sm:text-xl text-charcoal/80 mb-2">No Properties Found</p>
+                <p className="text-xs text-luxury-text-secondary max-w-sm">
                   We currently do not have listings matching those filter options. Try resetting your search parameters.
                 </p>
               </motion.div>

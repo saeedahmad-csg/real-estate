@@ -27,7 +27,7 @@ export default function Accordion({ items }: AccordionProps) {
         return (
           <div
             key={index}
-            className="border-b border-white/10 overflow-hidden transition-colors duration-300"
+            className="border-b border-luxury-border overflow-hidden transition-colors duration-300"
           >
             <button
               onClick={() => toggleItem(index)}
@@ -35,7 +35,7 @@ export default function Accordion({ items }: AccordionProps) {
             >
               <span
                 className={`font-serif text-lg md:text-xl tracking-wide transition-colors duration-300 ${
-                  isOpen ? "text-gold" : "text-white group-hover:text-gold"
+                  isOpen ? "text-bronze" : "text-charcoal group-hover:text-bronze"
                 }`}
               >
                 {item.question}
@@ -45,8 +45,8 @@ export default function Accordion({ items }: AccordionProps) {
                 transition={{ duration: 0.3, ease: "easeInOut" }}
                 className={`flex-shrink-0 ml-4 p-1.5 border rounded-full transition-colors duration-300 ${
                   isOpen
-                    ? "border-gold text-gold"
-                    : "border-white/10 text-white/60 group-hover:border-gold/50 group-hover:text-gold"
+                    ? "border-bronze text-bronze bg-[#FAF9F8]"
+                    : "border-luxury-border text-luxury-text-secondary group-hover:border-bronze/50 group-hover:text-bronze"
                 }`}
               >
                 <ChevronDown className="w-4 h-4" />
@@ -73,7 +73,7 @@ export default function Accordion({ items }: AccordionProps) {
                     },
                   }}
                 >
-                  <div className="pb-6 pr-6 text-sm md:text-base text-white/70 leading-relaxed font-sans font-light">
+                  <div className="pb-6 pr-6 text-sm md:text-base text-luxury-text-secondary leading-relaxed font-sans font-light">
                     {item.answer}
                   </div>
                 </motion.div>

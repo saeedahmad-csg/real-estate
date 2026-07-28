@@ -58,26 +58,23 @@ export default function Testimonials() {
   const current = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="py-24 bg-[#080808] relative font-sans overflow-hidden">
-      {/* Background radial gold glow */}
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] rounded-full bg-gold/5 blur-[120px] pointer-events-none" />
-
+    <section id="testimonials" className="py-24 bg-white border-b border-luxury-border relative font-sans overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
         {/* Title Block */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-gold text-xs tracking-[0.25em] uppercase font-semibold">
+          <span className="text-bronze text-xs tracking-[0.25em] uppercase font-semibold">
             CLIENT VENTURES
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-white">
-            Success <span className="italic font-normal gold-gradient">Stories</span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-wide text-charcoal">
+            Success <span className="italic font-normal text-bronze">Stories</span>
           </h2>
-          <div className="w-16 h-[1px] bg-gold mx-auto mt-4" />
+          <div className="w-12 h-[1px] bg-bronze mx-auto mt-4" />
         </div>
 
         {/* Carousel Container */}
-        <div className="relative min-h-[350px] bg-[#121212] border border-white/5 p-8 sm:p-12 md:p-16 shadow-2xl flex flex-col justify-between overflow-hidden">
+        <div className="relative min-h-[350px] bg-white border border-luxury-border rounded-2xl p-8 sm:p-12 md:p-16 shadow-lg flex flex-col justify-between overflow-hidden">
           {/* Quote Icon Overlay */}
-          <div className="absolute top-6 right-6 text-white/5 opacity-10">
+          <div className="absolute top-6 right-6 text-bronze/10">
             <Quote className="w-32 h-32 transform rotate-180" />
           </div>
 
@@ -93,33 +90,33 @@ export default function Testimonials() {
               {/* Star Rating */}
               <div className="flex space-x-1">
                 {[...Array(current.stars)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                  <Star key={i} className="w-4 h-4 fill-bronze text-bronze" />
                 ))}
               </div>
 
               {/* Review Text */}
-              <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed font-light italic">
+              <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-charcoal leading-relaxed font-light italic">
                 "{current.text}"
               </blockquote>
 
               {/* Client Info Row */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-white/5">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-luxury-border">
                 <div className="flex items-center space-x-4">
                   <img
                     src={current.image}
                     alt={current.name}
-                    className="w-12 h-12 rounded-full object-cover border border-gold/30"
+                    className="w-12 h-12 rounded-full object-cover border border-bronze/20"
                   />
                   <div>
-                    <h4 className="font-serif text-sm sm:text-base font-semibold text-white">
+                    <h4 className="font-serif text-sm sm:text-base font-semibold text-charcoal">
                       {current.name}
                     </h4>
-                    <p className="text-[10px] sm:text-xs text-white/50">{current.role}</p>
+                    <p className="text-[10px] sm:text-xs text-luxury-text-secondary">{current.role}</p>
                   </div>
                 </div>
                 
-                <div className="bg-gold/5 border border-gold/20 px-3.5 py-1.5 rounded-none">
-                  <span className="text-[9px] uppercase tracking-widest text-gold font-sans font-semibold">
+                <div className="bg-[#FAF9F8] border border-luxury-border px-3.5 py-1.5 rounded-none">
+                  <span className="text-[9px] uppercase tracking-widest text-bronze font-sans font-semibold">
                     {current.story}
                   </span>
                 </div>
@@ -131,13 +128,13 @@ export default function Testimonials() {
           <div className="flex justify-end space-x-4 mt-8 md:mt-0 relative z-20">
             <button
               onClick={handlePrev}
-              className="p-3 border border-white/10 hover:border-gold hover:text-gold text-white/60 transition-colors duration-300 cursor-pointer"
+              className="p-3 border border-luxury-border bg-white text-charcoal/70 hover:border-bronze hover:text-bronze transition-colors duration-300 cursor-pointer shadow-sm rounded-full"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              className="p-3 border border-white/10 hover:border-gold hover:text-gold text-white/60 transition-colors duration-300 cursor-pointer"
+              className="p-3 border border-luxury-border bg-white text-charcoal/70 hover:border-bronze hover:text-bronze transition-colors duration-300 cursor-pointer shadow-sm rounded-full"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
