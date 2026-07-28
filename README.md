@@ -2,7 +2,7 @@
 
 A premium, fully responsive luxury real estate website designed for modern real estate agencies, property consultants, and luxury home developers. Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion, the website showcases premium properties, professional agents, market insights, and elegant animations with a modern user experience.
 
-🔗 **Live Demo:** https://your-vercel-url.vercel.app
+🔗 **Live Demo:** https://elite-homes1.vercel.app
 
 ---
 
@@ -174,7 +174,7 @@ This project demonstrates advanced frontend development, responsive UI design, r
 ### 📱 Mobile Preview
 
 <p align="center">
-  <img src="screenshots/10-mobile-preview.png" alt="Mobile Preview" width="300">
+  <img src="screenshots/10-mobile preview.png" alt="Mobile Preview" width="300">
 </p>
 
 ---
@@ -246,7 +246,7 @@ http://localhost:3000
 
 **Live Website**
 
-https://your-vercel-url.vercel.app
+https://elite-homes1.vercel.app
 
 ---
 
