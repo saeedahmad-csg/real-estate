@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, ChevronDown, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { realEstateKnowledge, retrieveKnowledge } from "@/data/realEstateKnowledge";
 
 type ChatMessage = { id: number; role: "assistant" | "user"; content: string };
 
@@ -29,28 +28,49 @@ export default function RealEstateChatbot() {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping, isOpen]);
 
-  const sendMessage = (value: string) => {
+  const sendMessage = async (value: string) => {
     const question = value.trim();
     if (!question || isTyping) return;
 
+    const history = messages.slice(-8).map(({ role, content }) => ({ role, content }));
     setMessages((current) => [...current, { id: Date.now(), role: "user", content: question }]);
     setInput("");
     setIsTyping(true);
 
-    // Local mock RAG: retrieve the closest FAQ entry, then return its grounded answer.
-    window.setTimeout(() => {
-      const match = retrieveKnowledge(question);
-      const answer = match
-        ? match.answer
-        : "I couldn't find a reliable answer in our current information. I don't want to guess. Please contact an Elite Homes advisor through the contact form or WhatsApp concierge for help.";
-      setMessages((current) => [...current, { id: Date.now() + 1, role: "assistant", content: answer }]);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question, history }),
+      });
+      const data = (await response.json()) as { answer?: string; error?: string };
+
+      if (!response.ok || !data.answer) {
+        throw new Error(data.error || "The assistant couldn't respond right now.");
+      }
+
+      setMessages((current) => [
+        ...current,
+        { id: Date.now() + 1, role: "assistant", content: data.answer as string },
+      ]);
+    } catch {
+      setMessages((current) => [
+        ...current,
+        {
+          id: Date.now() + 1,
+          role: "assistant",
+          content:
+            "I'm having trouble connecting to the assistant right now. Please try again in a moment, or contact an Elite Homes advisor through the contact form or WhatsApp concierge.",
+        },
+      ]);
+    } finally {
       setIsTyping(false);
-    }, 450);
+    }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    sendMessage(input);
+    void sendMessage(input);
   };
 
   return (
@@ -75,18 +95,23 @@ export default function RealEstateChatbot() {
                   <p className="font-serif text-base tracking-wide">Elite Homes Assistant</p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-white/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Online · Property concierge
+                    Gemini AI · Property concierge
                   </p>
                 </div>
               </div>
-              <button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close chat"
+                className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white"
+              >
                 <ChevronDown size={20} />
               </button>
             </header>
 
             <div className="flex items-center gap-2 border-b border-luxury-border bg-[#faf9f7] px-4 py-2.5 text-[10px] tracking-wide text-luxury-text-secondary">
               <Bot size={13} className="text-bronze" />
-              Answers are based on our demo FAQ knowledge base
+              Answers grounded in the Elite Homes demo FAQ
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto bg-[#fbfaf8] p-4">
@@ -97,22 +122,33 @@ export default function RealEstateChatbot() {
                       <Bot size={15} />
                     </div>
                   )}
-                  <div className={`max-w-[84%] rounded-2xl px-3.5 py-3 text-[12px] leading-relaxed shadow-sm whitespace-pre-wrap ${message.role === "user" ? "rounded-br-sm bg-charcoal text-white" : "rounded-bl-sm border border-luxury-border bg-white text-charcoal"}`}>
+                  <div
+                    className={`max-w-[84%] whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-[12px] leading-relaxed shadow-sm ${message.role === "user" ? "rounded-br-sm bg-charcoal text-white" : "rounded-bl-sm border border-luxury-border bg-white text-charcoal"}`}
+                  >
                     {message.content}
                   </div>
                 </div>
               ))}
               {isTyping && (
                 <div className="flex items-center gap-2 text-xs text-luxury-text-secondary">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bronze/10 text-bronze"><Bot size={15} /></span>
-                  Searching the knowledge base…
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bronze/10 text-bronze">
+                    <Bot size={15} />
+                  </span>
+                  Gemini is thinking…
                 </div>
               )}
               {messages.length === 1 && (
                 <div className="space-y-2 pl-9">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-luxury-text-secondary">Suggested questions</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-luxury-text-secondary">
+                    Suggested questions
+                  </p>
                   {suggestions.map((suggestion) => (
-                    <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)} className="block w-full rounded-xl border border-luxury-border bg-white px-3 py-2 text-left text-[11px] text-charcoal transition hover:border-bronze hover:text-bronze">
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => void sendMessage(suggestion)}
+                      className="block w-full rounded-xl border border-luxury-border bg-white px-3 py-2 text-left text-[11px] text-charcoal transition hover:border-bronze hover:text-bronze"
+                    >
                       {suggestion}
                     </button>
                   ))}
@@ -130,12 +166,17 @@ export default function RealEstateChatbot() {
                   aria-label="Your question"
                   className="min-w-0 flex-1 bg-transparent py-2 text-xs text-charcoal outline-none placeholder:text-luxury-text-secondary/60"
                 />
-                <button type="submit" disabled={!input.trim() || isTyping} aria-label="Send message" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-bronze text-white transition hover:bg-bronze-hover disabled:cursor-not-allowed disabled:opacity-40">
+                <button
+                  type="submit"
+                  disabled={!input.trim() || isTyping}
+                  aria-label="Send message"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-bronze text-white transition hover:bg-bronze-hover disabled:cursor-not-allowed disabled:opacity-40"
+                >
                   <Send size={15} />
                 </button>
               </div>
               <p className="mt-2 text-center text-[9px] text-luxury-text-secondary/70">
-                Demo assistant · {realEstateKnowledge.length} FAQ knowledge entries
+                Gemini 3.5 Flash-Lite · Minimal thinking
               </p>
             </form>
           </motion.section>
