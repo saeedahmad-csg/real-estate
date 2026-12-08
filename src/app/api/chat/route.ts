@@ -3,8 +3,13 @@ import { retrieveKnowledge } from "@/data/realEstateKnowledge";
 
 export const runtime = "nodejs";
 
-type HistoryMessage = {
+type IncomingHistoryMessage = {
   role: "user" | "assistant";
+  content: string;
+};
+
+type GeminiHistoryMessage = {
+  role: "user" | "model";
   content: string;
 };
 
@@ -37,17 +42,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const history: HistoryMessage[] = Array.isArray(body.history)
+    const history: GeminiHistoryMessage[] = Array.isArray(body.history)
       ? body.history
           .filter(
-            (item): item is HistoryMessage =>
+            (item): item is IncomingHistoryMessage =>
               typeof item === "object" &&
               item !== null &&
               "role" in item &&
               "content" in item &&
-              ((item as HistoryMessage).role === "user" ||
-                (item as HistoryMessage).role === "assistant") &&
-              typeof (item as HistoryMessage).content === "string",
+              ((item as IncomingHistoryMessage).role === "user" ||
+                (item as IncomingHistoryMessage).role === "assistant") &&
+              typeof (item as IncomingHistoryMessage).content === "string",
           )
           .slice(-8)
           .map((item) => ({
@@ -56,8 +61,10 @@ export async function POST(request: Request) {
           }))
       : [];
 
-    const retrievalQuery = [...history.filter((item) => item.role === "user").map((item) => item.content), message]
-      .join(" ");
+    const retrievalQuery = [
+      ...history.filter((item) => item.role === "user").map((item) => item.content),
+      message,
+    ].join(" ");
     const match = retrieveKnowledge(retrievalQuery);
     const knowledgeContext = match
       ? `Relevant FAQ entry:
