@@ -64,7 +64,7 @@ export default function RealEstateChatbot() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-label="Elite Homes AI assistant"
-            className="absolute bottom-[76px] right-0 flex h-[min( min(620px,calc(100dvh-120px)),560px)] w-[min( calc(100vw-32px),390px)] flex-col overflow-hidden rounded-2xl border border-luxury-border bg-white shadow-2xl shadow-charcoal/15"
+            className="absolute bottom-[76px] right-0 flex h-[min(560px,calc(100dvh-120px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-luxury-border bg-white shadow-2xl shadow-charcoal/15"
           >
             <header className="flex items-center justify-between bg-charcoal px-5 py-4 text-white">
               <div className="flex items-center gap-3">
