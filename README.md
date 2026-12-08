@@ -2,7 +2,6 @@
 
 A modern, luxury real estate agency website with an AI-powered property concierge. Elite Homes presents premium property experiences through a responsive interface and lets visitors ask questions about buying, viewings, investment basics, and concierge services.
 
-🔗 **Live Demo:** https://elite-homes1.vercel.app  
 💻 **Repository:** https://github.com/saeedahmad-csg/real-estate
 
 ---
