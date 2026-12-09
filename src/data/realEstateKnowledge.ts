@@ -69,7 +69,7 @@ export const realEstateKnowledge: KnowledgeEntry[] = [
   {
     id: "contact",
     question: "How can I speak with an Elite Homes advisor?",
-    answer: "Use the contact form on this website or the WhatsApp concierge link to send an inquiry. Include the location, property type, approximate budget and preferred timeframe so the team can route your request.",
+    answer: "Use the contact form on this website to send an inquiry. Include the location, property type, approximate budget and preferred timeframe so the team can route your request.",
     keywords: ["contact", "advisor", "agent", "consultation", "appointment", "whatsapp", "speak"],
   },
 ];
