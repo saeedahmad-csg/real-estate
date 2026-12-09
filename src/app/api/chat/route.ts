@@ -116,7 +116,7 @@ export async function POST(request: Request) {
     const knowledgeContext = faqMatch
       ? `Relevant FAQ entry:\nQuestion: ${faqMatch.question}\nAnswer: ${faqMatch.answer}`
       : "No directly relevant FAQ entry was found for this question.";
-    const propertyMatches = findPropertyMatches(retrievalQuery);
+    const propertyMatches = findPropertyMatches(message);
     const propertyContext = formatPropertyContext(propertyMatches);
 
     const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
