@@ -7,13 +7,13 @@ import { Bot, ChevronDown, MessageCircle, Send, Sparkles, X } from "lucide-react
 type ChatMessage = { id: number; role: "assistant" | "user"; content: string };
 
 const suggestions = [
-  "How do I buy a property?",
-  "Do you have off-market listings?",
-  "What costs should I expect?",
+  "Show me villas in Dubai",
+  "Find properties under $20 million",
+  "What is the buying process?",
 ];
 
 const welcomeMessage =
-  "Welcome to Elite Homes. I can help with property buying, viewings, investment basics and our concierge services. What would you like to know?";
+  "Welcome to Elite Homes. I can help you explore our sample property listings, compare homes, understand the buying process and connect with our team. What are you looking for?";
 
 export default function RealEstateChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function RealEstateChatbot() {
           id: Date.now() + 1,
           role: "assistant",
           content:
-            "I'm having trouble connecting to the assistant right now. Please try again in a moment, or contact an Elite Homes advisor through the contact form or WhatsApp concierge.",
+            "I'm having trouble connecting to the assistant right now. Please try again in a moment, or contact an Elite Homes advisor through the website contact form.",
         },
       ]);
     } finally {
@@ -111,7 +111,7 @@ export default function RealEstateChatbot() {
 
             <div className="flex items-center gap-2 border-b border-luxury-border bg-[#faf9f7] px-4 py-2.5 text-[10px] tracking-wide text-luxury-text-secondary">
               <Bot size={13} className="text-bronze" />
-              Answers grounded in the Elite Homes demo FAQ
+              Answers grounded in demo FAQs and sample property listings
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto bg-[#fbfaf8] p-4">
