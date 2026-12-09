@@ -95,7 +95,7 @@ export default function RealEstateChatbot() {
                   <p className="font-serif text-base tracking-wide">Elite Homes Assistant</p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-white/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Gemini AI · Property concierge
+                    Property concierge
                   </p>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function RealEstateChatbot() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-bronze/10 text-bronze">
                     <Bot size={15} />
                   </span>
-                  Gemini is thinking…
+                  Assistant is thinking…
                 </div>
               )}
               {messages.length === 1 && (
@@ -176,7 +176,7 @@ export default function RealEstateChatbot() {
                 </button>
               </div>
               <p className="mt-2 text-center text-[9px] text-luxury-text-secondary/70">
-                Gemini 3.5 Flash-Lite · Minimal thinking
+                Elite Homes virtual concierge
               </p>
             </form>
           </motion.section>
