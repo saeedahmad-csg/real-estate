@@ -109,10 +109,6 @@ export default function RealEstateChatbot() {
               </button>
             </header>
 
-            <div className="flex items-center gap-2 border-b border-luxury-border bg-[#faf9f7] px-4 py-2.5 text-[10px] tracking-wide text-luxury-text-secondary">
-              <Bot size={13} className="text-bronze" />
-              Answers grounded in demo FAQs and sample property listings
-            </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto bg-[#fbfaf8] p-4">
               {messages.map((message) => (
