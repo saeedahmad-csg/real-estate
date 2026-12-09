@@ -14,7 +14,6 @@ import Insights from "@/components/sections/Insights";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
-import WhatsAppBtn from "@/components/floating/WhatsAppBtn";
 import RealEstateChatbot from "@/components/floating/RealEstateChatbot";
 import BackToTop from "@/components/floating/BackToTop";
 import PropertyDetailModal from "@/components/sections/PropertyDetailModal";
@@ -179,7 +178,6 @@ export default function Home() {
           <Footer />
 
           {/* Floating Widget actions */}
-          <WhatsAppBtn />
           <RealEstateChatbot />
           <BackToTop />
 
