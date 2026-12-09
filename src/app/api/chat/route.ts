@@ -8,19 +8,29 @@ type IncomingHistoryMessage = { role: "user" | "assistant"; content: string };
 type GeminiHistoryMessage = { role: "user" | "model"; content: string };
 type ChatRequest = { message?: unknown; history?: unknown };
 
+function parseMoneyAmount(value: string, suffix?: string): number {
+  const amount = Number(value);
+  const normalizedSuffix = suffix?.toLowerCase();
+  const multiplier =
+    normalizedSuffix === "b" || normalizedSuffix === "billion" ? 1_000_000_000 :
+    normalizedSuffix === "m" || normalizedSuffix === "million" ? 1_000_000 :
+    normalizedSuffix === "k" || normalizedSuffix === "thousand" ? 1_000 : 1;
+  return amount * multiplier;
+}
+
 function findPropertyMatches(query: string): Property[] | null {
   const normalized = query.toLowerCase();
   const propertyIntent =
-    /\b(property|properties|listing|listings|home|homes|house|houses|villa|villas|apartment|apartments|penthouse|penthouses|commercial|plot|plots|bedroom|bedrooms|beds|buy|buying|purchase|show me|find me|looking for)\b/.test(normalized) ||
+    /\b(property|properties|listing|listings|home|homes|house|houses|villa|villas|apartment|apartments|penthouse|penthouses|commercial|plot|plots|bedroom|bedrooms|beds|buy|buying|purchase|show me|find me|looking for|under|below|between)\b/.test(normalized) ||
     propertiesData.some((property) => normalized.includes(property.location.toLowerCase()));
 
   if (!propertyIntent) return null;
 
   let matches = [...propertiesData];
-  const location = propertiesData.find((property) =>
-    normalized.includes(property.location.toLowerCase()),
-  )?.location;
-  if (location) matches = matches.filter((property) => property.location === location);
+  const locations = [...new Set(propertiesData.map((property) => property.location))]
+    .sort((a, b) => b.length - a.length);
+  const requestedLocation = locations.find((location) => normalized.includes(location.toLowerCase()));
+  if (requestedLocation) matches = matches.filter((property) => property.location === requestedLocation);
 
   const typeMap: Array<{ pattern: RegExp; type: Property["type"] }> = [
     { pattern: /\b(villas?)\b/, type: "Villa" },
@@ -32,28 +42,33 @@ function findPropertyMatches(query: string): Property[] | null {
   const requestedType = typeMap.find(({ pattern }) => pattern.test(normalized))?.type;
   if (requestedType) matches = matches.filter((property) => property.type === requestedType);
 
-  const bedroomMatch = normalized.match(/(\d+)\s*(?:\+\s*)?(?:bed|beds|bedroom|bedrooms|br)\b/);
+  const bedroomMatch = normalized.match(/\b(?:(at least|minimum|min\.?)\s*)?(\d+)\s*(\+)?\s*(?:bed|beds|bedroom|bedrooms|br)\b/);
   if (bedroomMatch) {
-    const minimumBeds = Number(bedroomMatch[1]);
-    matches = matches.filter((property) => (property.beds ?? 0) >= minimumBeds);
+    const requestedBeds = Number(bedroomMatch[2]);
+    const isMinimum = Boolean(bedroomMatch[1] || bedroomMatch[3]);
+    matches = matches.filter((property) => property.beds !== undefined && (isMinimum ? property.beds >= requestedBeds : property.beds === requestedBeds));
   }
 
-  const budgetMatch = normalized.match(
-    /(?:under|below|less than|max(?:imum)?|budget(?: of)?|up to)\s*\$?\s*(\d+(?:\.\d+)?)\s*(million|m|k|billion|b)?\b/,
-  );
-  if (budgetMatch) {
-    const amount = Number(budgetMatch[1]);
-    const suffix = budgetMatch[2]?.toLowerCase();
-    const multiplier =
-      suffix === "b" || suffix === "billion" ? 1_000_000_000 :
-      suffix === "m" || suffix === "million" ? 1_000_000 :
-      suffix === "k" ? 1_000 : 1;
-    matches = matches.filter((property) => property.price <= amount * multiplier);
+  const amountPattern = "(\\d+(?:\\.\\d+)?)\\s*(billion|million|thousand|b|m|k)?";
+  const rangeMatch =
+    normalized.match(new RegExp("\\bbetween\\s*\\$?\\s*" + amountPattern + "\\s*(?:and|to|-)\\s*\\$?\\s*" + amountPattern)) ??
+    normalized.match(new RegExp("\\bfrom\\s*\\$?\\s*" + amountPattern + "\\s*to\\s*\\$?\\s*" + amountPattern));
+  if (rangeMatch) {
+    const first = parseMoneyAmount(rangeMatch[1], rangeMatch[2]);
+    const second = parseMoneyAmount(rangeMatch[3], rangeMatch[4]);
+    const lowerBound = Math.min(first, second);
+    const upperBound = Math.max(first, second);
+    matches = matches.filter((property) => property.price >= lowerBound && property.price <= upperBound);
+  } else {
+    const budgetMatch = normalized.match(new RegExp("(?:under|below|less than|max(?:imum)?|budget(?: of)?|up to)\\s*\\$?\\s*" + amountPattern));
+    if (budgetMatch) {
+      const maximum = parseMoneyAmount(budgetMatch[1], budgetMatch[2]);
+      matches = matches.filter((property) => property.price <= maximum);
+    }
   }
 
-  return matches.slice(0, 5);
+  return matches;
 }
-
 function formatPropertyContext(properties: Property[] | null) {
   if (properties === null) return "No property search was requested.";
   if (properties.length === 0) {
@@ -130,7 +145,7 @@ export async function POST(request: Request) {
           parts: [{
             text: `You are the Elite Homes website's real-estate concierge assistant.
 Answer clearly, naturally and concisely. Use the supplied FAQ and property data as your source of truth.
-When property matches are supplied, recommend only those exact listings and accurately state their names, locations, USD prices, bedrooms and features.
+When property matches are supplied, recommend only those exact listings and accurately state their names, locations, USD prices, bedrooms and features. If multiple listings match, include every supplied match rather than silently selecting only one. Treat a requested bedroom count as an exact count unless the visitor says 'at least', 'minimum', or uses '+'.
 Always label listings as sample/demo data. Their live availability has not been verified.
 If no sample listings match, say so and ask which filter the visitor can relax. Never invent listings or claim to have checked live inventory.
 Do not invent prices, availability, yields, legal or tax advice, fees, timelines, or company policies.
