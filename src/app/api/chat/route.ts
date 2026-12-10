@@ -93,6 +93,37 @@ function isPropertyQuestion(message: string): boolean {
   return /\b(property|properties|listing|listings|home|homes|house|houses|villa|villas|apartment|apartments|penthouse|penthouses|commercial|plot|plots|land|bedrooms?|beds|price|cheapest|expensive|address|compare|cheaper)\b/i.test(message);
 }
 
+async function readLimitedBody(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
+
 export async function POST(request: Request) {
   const clientKey = getClientKey(request);
   if (isRateLimited(clientKey)) {
