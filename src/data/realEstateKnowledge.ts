@@ -34,7 +34,7 @@ export const realEstateKnowledge: KnowledgeEntry[] = [
     id: "costs",
     question: "What costs should I budget for when buying?",
     answer: "Purchase costs vary by country, property type and transaction structure. They may include notary or legal fees, registration or transfer taxes, escrow, title and due-diligence costs. Ask for a jurisdiction-specific estimate before making an offer; any figures shown on this demo are illustrative, not a quote.",
-    keywords: ["cost", "fees", "tax", "taxes", "closing", "budget", "notary", "transfer"],
+    keywords: ["cost", "costs", "fees", "tax", "taxes", "closing", "budget", "notary", "transfer"],
   },
   {
     id: "relocation",
