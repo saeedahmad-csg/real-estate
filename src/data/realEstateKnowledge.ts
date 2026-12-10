@@ -75,26 +75,46 @@ export const realEstateKnowledge: KnowledgeEntry[] = [
 ];
 
 const stopWords = new Set([
-  "a", "an", "and", "are", "as", "at", "be", "can", "do", "for", "from", "how",
-  "i", "in", "is", "it", "me", "my", "of", "on", "or", "the", "to", "what",
-  "when", "where", "with", "you", "your", "we", "our", "does", "please",
+  "a", "an", "and", "are", "as", "at", "be", "can", "do", "does", "for", "from",
+  "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "the", "to",
+  "what", "when", "where", "with", "you", "your", "we", "our", "please",
 ]);
 
+function tokenize(value: string): string[] {
+  return value.toLowerCase().match(/[a-z0-9]+/g)?.filter((term) => !stopWords.has(term)) ?? [];
+}
+
 export function retrieveKnowledge(query: string) {
-  const terms = query.toLowerCase().match(/[a-z0-9]+/g)?.filter((term) => !stopWords.has(term)) ?? [];
-  if (terms.length === 0) return null;
+  const queryTerms = new Set(tokenize(query));
+  if (queryTerms.size === 0) return null;
 
   const ranked = realEstateKnowledge
     .map((entry) => {
-      const searchable = `${entry.question} ${entry.answer} ${entry.keywords.join(" ")}`.toLowerCase();
-      const score = terms.reduce((total, term) => {
-        if (entry.keywords.some((keyword) => keyword.includes(term) || term.includes(keyword))) return total + 3;
-        return searchable.includes(term) ? total + 1 : total;
-      }, 0);
+      const questionTerms = new Set(tokenize(entry.question));
+      const keywordPhrases = entry.keywords.map((keyword) => ({
+        phrase: keyword.toLowerCase(),
+        terms: tokenize(keyword),
+      }));
+
+      let score = 0;
+      for (const keyword of keywordPhrases) {
+        const phraseMatch = query.toLowerCase().includes(keyword.phrase);
+        const termMatches = keyword.terms.filter((term) => queryTerms.has(term)).length;
+        if (phraseMatch) score += 4;
+        else if (termMatches > 0) score += Math.min(3, termMatches * 2);
+      }
+
+      for (const term of questionTerms) {
+        if (queryTerms.has(term)) score += 1;
+      }
+
       return { entry, score };
     })
     .sort((a, b) => b.score - a.score);
 
   const best = ranked[0];
-  return best && best.score >= 2 ? best.entry : null;
+  const runnerUp = ranked[1];
+  if (!best || best.score < 4) return null;
+  if (runnerUp && best.score - runnerUp.score < 2) return null;
+  return best.entry;
 }
