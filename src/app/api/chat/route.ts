@@ -122,7 +122,7 @@ export async function POST(request: Request) {
     if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
       return jsonError("Your request is too large. Please shorten your message and try again.", 413);
     }
-    body = JSON.parse(rawBody) as ChatRequest;
+    const parsed: unknown = JSON.parse(rawBody);\n    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {\n      return jsonError("The request body must be a JSON object.", 400);\n    }\n    body = parsed as ChatRequest;
   } catch {
     return jsonError("The request body must be valid JSON.", 400);
   }
