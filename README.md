@@ -30,12 +30,23 @@ A modern, luxury real estate agency website with an AI-powered property concierg
 **How the chatbot works**
 
 1. A visitor sends a message through the chat widget.
-2. The widget sends the message and recent chat history to the Next.js `/api/chat` endpoint.
-3. The server searches the local FAQ knowledge base using keyword matching.
-4. The most relevant FAQ entry is added to the system instructions sent to Gemini.
-5. Gemini generates a response, which is returned to the chat widget.
+2. The Next.js `/api/chat` route validates the JSON body, message length, history shape, request origin, and content type.
+3. Property-search requests are parsed and filtered against the local structured property dataset. Search results are formatted deterministically by the server, so Gemini cannot omit or invent listings in a basic search response.
+4. For conversational questions, the server retrieves a relevant FAQ entry using a conservative local keyword scorer and sends the retrieved context plus relevant property facts to Gemini.
+5. Gemini generates the conversational response. The API applies a timeout, handles provider errors, and returns safe user-facing error messages.
 
-> **Note:** The current knowledge retrieval is a lightweight keyword-matching system. It is not a vector database or embedding-based semantic search system. The chatbot does not connect to live property listings, verify availability, or submit leads to a CRM. Property-specific details must be confirmed by an Elite Homes advisor.
+> **Data limitation:** The FAQ retrieval is lightweight lexical matching, not vector/embedding-based semantic search. Property listings are local sample data, not a live inventory feed. Availability and exact street addresses are not present in the dataset. The chatbot does not currently submit leads to a CRM.
+
+### API safeguards
+
+- Gemini credentials are read only on the server and sent in the provider request header, never returned to the browser.
+- Request bodies are capped at 16 KB and messages at 1,000 characters.
+- The chat endpoint applies a 20-request / 10-minute best-effort in-memory rate limit per detected client IP.
+- Gemini requests have a 20-second timeout and provider errors are mapped to safe HTTP responses.
+- Browser-supplied conversation history is shape-checked and length-limited; it is treated as untrusted context.
+- The site sends baseline browser security headers, including clickjacking and MIME-sniffing protections.
+
+> **Production rate-limit note:** The in-memory limiter is per server instance and can reset or vary across serverless instances. For enforceable production-wide abuse protection, configure a shared rate-limit store (such as Redis/Upstash) or Vercel Firewall rules.
 
 ---
 
@@ -105,7 +116,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run dev` | Start the local development server |
 | `npm run build` | Create a production build |
 | `npm run start` | Run the production server |
-| `npm run lint` | Run ESLint |
+| `npm run lint` | Run ESLint |\n| `npm run typecheck` | Run TypeScript checks without emitting files |
 
 ---
 
@@ -194,7 +205,7 @@ real-estate/
 - Add property detail pages and comparison tools
 - Add saved properties and advanced filters
 - Add interactive maps and virtual property tours
-- Add automated tests and production rate limiting
+- Add a shared, persistent production rate limiter (Redis/Upstash or Vercel Firewall)\n- Add automated unit and end-to-end tests
 
 ---
 
