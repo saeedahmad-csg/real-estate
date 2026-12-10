@@ -23,6 +23,7 @@ export default function RealEstateChatbot() {
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const messageEndRef = useRef<HTMLDivElement>(null);
+  const sendingRef = useRef(false);
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -30,8 +31,9 @@ export default function RealEstateChatbot() {
 
   const sendMessage = async (value: string) => {
     const question = value.trim();
-    if (!question || isTyping) return;
+    if (!question || sendingRef.current) return;
 
+    sendingRef.current = true;
     const history = messages.slice(-8).map(({ role, content }) => ({ role, content }));
     setMessages((current) => [...current, { id: Date.now(), role: "user", content: question }]);
     setInput("");
@@ -42,28 +44,32 @@ export default function RealEstateChatbot() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: question, history }),
+        signal: AbortSignal.timeout(25_000),
       });
-      const data = (await response.json()) as { answer?: string; error?: string };
+      const data = await response.json().catch(() => ({})) as { answer?: string; error?: string };
 
       if (!response.ok || !data.answer) {
-        throw new Error(data.error || "The assistant couldn't respond right now.");
+        throw new Error(data.error || "The assistant couldn't respond right now. Please try again.");
       }
 
       setMessages((current) => [
         ...current,
         { id: Date.now() + 1, role: "assistant", content: data.answer as string },
       ]);
-    } catch {
+    } catch (error) {
+      const message =
+        error instanceof Error && error.name === "TimeoutError"
+          ? "The assistant took too long to respond. Please try again."
+          : error instanceof Error && error.message !== "Failed to fetch"
+            ? error.message
+            : "I'm unable to reach the assistant right now. Please check your connection and try again, or contact our team through the website form.";
+
       setMessages((current) => [
         ...current,
-        {
-          id: Date.now() + 1,
-          role: "assistant",
-          content:
-            "I'm having trouble connecting to the assistant right now. Please try again in a moment, or contact an Elite Homes advisor through the website contact form.",
-        },
+        { id: Date.now() + 1, role: "assistant", content: message },
       ]);
     } finally {
+      sendingRef.current = false;
       setIsTyping(false);
     }
   };
@@ -110,7 +116,7 @@ export default function RealEstateChatbot() {
             </header>
 
 
-            <div className="flex-1 space-y-4 overflow-y-auto bg-[#fbfaf8] p-4">
+            <div aria-live="polite" className="flex-1 space-y-4 overflow-y-auto bg-[#fbfaf8] p-4">
               {messages.map((message) => (
                 <div key={message.id} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
                   {message.role === "assistant" && (
@@ -160,6 +166,8 @@ export default function RealEstateChatbot() {
                   onChange={(event) => setInput(event.target.value)}
                   placeholder="Ask about buying, investing..."
                   aria-label="Your question"
+                  disabled={isTyping}
+                  maxLength={1000}
                   className="min-w-0 flex-1 bg-transparent py-2 text-xs text-charcoal outline-none placeholder:text-luxury-text-secondary/60"
                 />
                 <button
