@@ -80,7 +80,7 @@ export function searchProperties(query: string): PropertySearchResult {
   const amount = "(\\d+(?:\\.\\d+)?)\\s*(billion|million|thousand|b|m|k)?";
   const range = normalized.match(new RegExp(`\\bbetween\\s*\\$?\\s*${amount}\\s*(?:and|to|-)\\s*\\$?\\s*${amount}`)) ??
     normalized.match(new RegExp(`\\bfrom\\s*\\$?\\s*${amount}\\s+to\\s+\\$?\\s*${amount}`)) ??
-    (/[\$]|\\b(?:k|m|b|thousand|million|billion)\\b/.test(normalized)
+    (normalized.includes("$") || normalized.includes("million") || normalized.includes("billion") || /\d\s*[kmb]\s*(?:-|to|\s)/.test(normalized)
       ? normalized.match(new RegExp(`\\$?\\s*${amount}\\s*(?:-|to)\\s*\\$?\\s*${amount}`))
       : null);
 
