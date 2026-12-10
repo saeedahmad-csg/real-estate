@@ -79,7 +79,10 @@ export function searchProperties(query: string): PropertySearchResult {
 
   const amount = "(\\d+(?:\\.\\d+)?)\\s*(billion|million|thousand|b|m|k)?";
   const range = normalized.match(new RegExp(`\\bbetween\\s*\\$?\\s*${amount}\\s*(?:and|to|-)\\s*\\$?\\s*${amount}`)) ??
-    normalized.match(new RegExp(`\\bfrom\\s*\\$?\\s*${amount}\\s+to\\s+\\$?\\s*${amount}`));
+    normalized.match(new RegExp(`\\bfrom\\s*\\$?\\s*${amount}\\s+to\\s+\\$?\\s*${amount}`)) ??
+    (/[\$]|\\b(?:k|m|b|thousand|million|billion)\\b/.test(normalized)
+      ? normalized.match(new RegExp(`\\$?\\s*${amount}\\s*(?:-|to)\\s*\\$?\\s*${amount}`))
+      : null);
 
   if (range) {
     const firstSuffix = range[2];
@@ -91,7 +94,7 @@ export function searchProperties(query: string): PropertySearchResult {
     matches = matches.filter((property) => property.price >= min && property.price <= max);
     filtersApplied.push(`price: ${min.toLocaleString("en-US")}–$\${max.toLocaleString("en-US")}`);
   } else {
-    const upperMatch = normalized.match(new RegExp(`\\b(?:under|below|less than|no more than|at most|up to|max(?:imum)?)\\s*\\$?\\s*${amount}`));
+    const upperMatch = normalized.match(new RegExp(`\\b(?:under|below|less than|no more than|at most|up to|budget(?: of)?|max(?:imum)?)\\s*\\$?\\s*${amount}`));
     const lowerMatch = normalized.match(new RegExp(`\\b(?:over|above|more than|at least|minimum|min(?:imum)?)\\s*\\$?\\s*${amount}`));
 
     if (upperMatch) {
