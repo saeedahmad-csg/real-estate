@@ -120,7 +120,7 @@ export function formatPropertySearchResult(result: PropertySearchResult): string
   const heading = `Found ${result.matches.length} matching sample ${result.matches.length === 1 ? "listing" : "listings"}.`;
   const listings = result.matches.map((property) => {
     const details = [
-      `**${property.name}** (${property.type})`,
+      `${property.name} (${property.type})`,
       `Location: ${property.location}`,
       `Price: $${property.price.toLocaleString("en-US")} USD`,
       property.beds !== undefined ? `Bedrooms: ${property.beds}` : "Bedrooms: Not applicable",
