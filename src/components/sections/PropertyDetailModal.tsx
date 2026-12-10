@@ -17,14 +17,7 @@ export default function PropertyDetailModal({
   isOpen,
   onClose,
 }: PropertyDetailModalProps) {
-  const [activeImage, setActiveImage] = useState<string>("");
-
-  // Update active image when property changes
-  useEffect(() => {
-    if (property) {
-      setActiveImage(property.image);
-    }
-  }, [property]);
+  const [selectedImage, setSelectedImage] = useState<{ propertyId: string; src: string } | null>(null);
 
   // Prevent scroll when modal is open
   useEffect(() => {
@@ -39,6 +32,8 @@ export default function PropertyDetailModal({
   }, [isOpen]);
 
   if (!property) return null;
+
+  const activeImage = selectedImage?.propertyId === property.id ? selectedImage.src : property.image;
 
   // Find agent
   const agent = agentsData.find((a) => a.id === property.agentId) || agentsData[0];
@@ -100,7 +95,7 @@ export default function PropertyDetailModal({
                   {property.images.map((img, idx) => (
                     <button
                       key={idx}
-                      onClick={() => setActiveImage(img)}
+                      onClick={() => setSelectedImage({ propertyId: property.id, src: img })}
                       className={`relative aspect-[4/3] w-full overflow-hidden border cursor-pointer ${
                         activeImage === img ? "border-bronze rounded" : "border-luxury-border opacity-60 hover:opacity-100 rounded"
                       } transition-all duration-300`}
