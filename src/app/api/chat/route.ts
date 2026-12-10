@@ -112,7 +112,8 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
     return jsonError("Content-Type must be application/json.", 415);
   }
 
@@ -123,8 +124,8 @@ export async function POST(request: Request) {
 
   let body: ChatRequest;
   try {
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+    const rawBody = await readLimitedBody(request);
+    if (rawBody === null) {
       return jsonError("Your request is too large. Please shorten your message and try again.", 413);
     }
     const parsed: unknown = JSON.parse(rawBody);
