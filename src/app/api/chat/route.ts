@@ -86,6 +86,7 @@ function parseHistory(value: unknown): HistoryMessage[] {
 
 function isListingSearchRequest(message: string): boolean {
   return /\b(show|find|search|list|looking for|do you have|any)\b/i.test(message) ||
+    /^\s*(?:all\s+)?(?:properties|listings|homes|houses|villas|apartments|penthouses|commercial|plots|land)\b/i.test(message) ||
     /\b(under|below|less than|above|over|more than|at least|between|from|up to)\b/i.test(message);
 }
 
