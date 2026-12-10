@@ -116,7 +116,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run dev` | Start the local development server |
 | `npm run build` | Create a production build |
 | `npm run start` | Run the production server |
-| `npm run lint` | Run ESLint |\n| `npm run typecheck` | Run TypeScript checks without emitting files |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript checks without emitting files |
 
 ---
 
