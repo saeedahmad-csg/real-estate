@@ -32,8 +32,8 @@ function jsonError(message: string, status: number, headers?: HeadersInit) {
 
 function getClientKey(request: Request): string {
   const vercelIp = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
-  const forwardedIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return vercelIp || forwardedIp || "unknown";
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  return vercelIp || realIp || "unknown";
 }
 
 function isRateLimited(clientKey: string): boolean {
