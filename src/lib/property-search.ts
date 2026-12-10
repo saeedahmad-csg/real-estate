@@ -63,7 +63,7 @@ export function searchProperties(query: string): PropertySearchResult {
     filtersApplied.push(`type: ${matchedTypes.join(", ")}`);
   }
 
-  const bedroomMatch = normalized.match(/\b(at least|minimum|min\.?|more than|over|up to|at most|maximum|max\.?)?\s*(\d+)\s*-?\s*(?:bed|beds|bedroom|bedrooms|br)\b/);
+  const bedroomMatch = normalized.match(/\b(at least|minimum|min\.?|more than|over|up to|at most|maximum|max\.?)?\s*(\d+)\s*(?:\+|-)?\s*(?:bed|beds|bedroom|bedrooms|br)\b/);
   if (bedroomMatch) {
     const qualifier = bedroomMatch[1] ?? "";
     const requestedBeds = Number(bedroomMatch[2]);
@@ -92,7 +92,7 @@ export function searchProperties(query: string): PropertySearchResult {
     const min = Math.min(lower, upper);
     const max = Math.max(lower, upper);
     matches = matches.filter((property) => property.price >= min && property.price <= max);
-    filtersApplied.push(`price: ${min.toLocaleString("en-US")}–$\${max.toLocaleString("en-US")}`);
+    filtersApplied.push("price range applied");
   } else {
     const upperMatch = normalized.match(new RegExp(`\\b(?:under|below|less than|no more than|at most|up to|budget(?: of)?|max(?:imum)?)\\s*\\$?\\s*${amount}`));
     const lowerMatch = normalized.match(new RegExp(`\\b(?:over|above|more than|at least|minimum|min(?:imum)?)\\s*\\$?\\s*${amount}`));
