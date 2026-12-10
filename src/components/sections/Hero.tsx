@@ -23,7 +23,7 @@ function AnimatedCounter({ value, suffix, label, duration = 2 }: StatItemProps) 
       (entries) => {
         if (entries[0].isIntersecting && !hasAnimated) {
           setHasAnimated(true);
-          let start = 0;
+          const start = 0;
           const end = value;
           const totalFrames = 60 * duration;
           let frame = 0;
