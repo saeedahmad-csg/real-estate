@@ -229,7 +229,7 @@ ${propertyContext}`,
     }
 
     if (!geminiResponse.ok) {
-      console.error("Gemini API request failed:", geminiResponse.status, result.error?.message || "No provider error message");
+      console.error("Gemini API request failed with status:", geminiResponse.status);
       if (geminiResponse.status === 429) {
         return jsonError("The assistant is receiving too many requests right now. Please wait a little and try again.", 429, {
           "Retry-After": "30",
