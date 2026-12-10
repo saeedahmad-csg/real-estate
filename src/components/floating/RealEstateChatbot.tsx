@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, ChevronDown, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Bot, ChevronDown, Send, X } from "lucide-react";
 
 type ChatMessage = { id: number; role: "assistant" | "user"; content: string };
 
@@ -95,15 +95,9 @@ export default function RealEstateChatbot() {
             <header className="flex items-center justify-between bg-charcoal px-5 py-4 text-white">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-bronze/20 text-[#d8ad7b]">
-                  <Sparkles size={19} />
+                  <Bot size={21} />
                 </div>
-                <div>
-                  <p className="font-serif text-base tracking-wide">Elite Homes Assistant</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-white/60">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Property concierge
-                  </p>
-                </div>
+                <p className="font-serif text-base tracking-wide">Elite Homes Assistant</p>
               </div>
               <button
                 type="button"
@@ -196,7 +190,7 @@ export default function RealEstateChatbot() {
         aria-expanded={isOpen}
         className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-charcoal text-[#e1bd91] shadow-xl shadow-charcoal/20 transition-colors hover:bg-bronze hover:text-white"
       >
-        {isOpen ? <X size={22} /> : <MessageCircle size={23} />}
+        {isOpen ? <X size={22} /> : <Bot size={25} />}
         {!isOpen && <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />}
       </motion.button>
     </div>
