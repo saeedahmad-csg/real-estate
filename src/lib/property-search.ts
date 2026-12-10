@@ -89,7 +89,7 @@ export function searchProperties(query: string): PropertySearchResult {
     const min = Math.min(lower, upper);
     const max = Math.max(lower, upper);
     matches = matches.filter((property) => property.price >= min && property.price <= max);
-    filtersApplied.push(`price: $\${min.toLocaleString("en-US")}–$\${max.toLocaleString("en-US")}`);
+    filtersApplied.push(`price: ${min.toLocaleString("en-US")}–$\${max.toLocaleString("en-US")}`);
   } else {
     const upperMatch = normalized.match(new RegExp(`\\b(?:under|below|less than|no more than|at most|up to|max(?:imum)?)\\s*\\$?\\s*${amount}`));
     const lowerMatch = normalized.match(new RegExp(`\\b(?:over|above|more than|at least|minimum|min(?:imum)?)\\s*\\$?\\s*${amount}`));
@@ -97,12 +97,12 @@ export function searchProperties(query: string): PropertySearchResult {
     if (upperMatch) {
       const maximum = parseAmount(upperMatch[1], upperMatch[2]);
       matches = matches.filter((property) => property.price <= maximum);
-      filtersApplied.push(`maximum price: $\${maximum.toLocaleString("en-US")}`);
+      filtersApplied.push(`maximum price: ${maximum.toLocaleString("en-US")}`);
     }
     if (lowerMatch) {
       const minimum = parseAmount(lowerMatch[1], lowerMatch[2]);
       matches = matches.filter((property) => property.price >= minimum);
-      filtersApplied.push(`minimum price: $\${minimum.toLocaleString("en-US")}`);
+      filtersApplied.push(`minimum price: ${minimum.toLocaleString("en-US")}`);
     }
   }
 
