@@ -44,7 +44,7 @@ export default function About() {
                   <h4 className="font-serif text-sm tracking-wider uppercase font-semibold text-charcoal">Our Mission</h4>
                 </div>
                 <p className="text-xs text-luxury-text-secondary font-light leading-relaxed">
-                  To source the world's most exceptional properties while providing an elevated client experience rooted in integrity, discretion, and market foresight.
+                  To source the world&apos;s most exceptional properties while providing an elevated client experience rooted in integrity, discretion, and market foresight.
                 </p>
               </div>
 
