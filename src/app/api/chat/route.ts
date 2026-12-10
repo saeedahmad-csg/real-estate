@@ -122,7 +122,11 @@ export async function POST(request: Request) {
     if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
       return jsonError("Your request is too large. Please shorten your message and try again.", 413);
     }
-    const parsed: unknown = JSON.parse(rawBody);\n    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {\n      return jsonError("The request body must be a JSON object.", 400);\n    }\n    body = parsed as ChatRequest;
+    const parsed: unknown = JSON.parse(rawBody);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return jsonError("The request body must be a JSON object.", 400);
+    }
+    body = parsed as ChatRequest;
   } catch {
     return jsonError("The request body must be valid JSON.", 400);
   }
@@ -149,7 +153,9 @@ export async function POST(request: Request) {
   const history = parseHistory(body.history);
   const faqMatch = retrieveKnowledge(message);
   const knowledgeContext = faqMatch
-    ? `Relevant FAQ entry (retrieved from the local knowledge base):\nQuestion: ${faqMatch.question}\nAnswer: ${faqMatch.answer}`
+    ? `Relevant FAQ entry (retrieved from the local knowledge base):
+Question: ${faqMatch.question}
+Answer: ${faqMatch.answer}`
     : "No sufficiently relevant FAQ entry was found for the latest question.";
 
   const propertyContext = isPropertyQuestion(message)
