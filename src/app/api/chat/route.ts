@@ -96,6 +96,21 @@ export async function POST(request: Request) {
     });
   }
 
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return jsonError("Cross-origin requests are not allowed.", 403);
+      }
+    } catch {
+      return jsonError("The request origin is invalid.", 403);
+    }
+  }
+
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return jsonError("Content-Type must be application/json.", 415);
+  }
+
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > MAX_BODY_BYTES) {
     return jsonError("Your request is too large. Please shorten your message and try again.", 413);
