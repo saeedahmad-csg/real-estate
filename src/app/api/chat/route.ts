@@ -42,6 +42,11 @@ function isRateLimited(clientKey: string): boolean {
     for (const [key, bucket] of requestBuckets) {
       if (bucket.resetAt <= now) requestBuckets.delete(key);
     }
+    while (requestBuckets.size > 1_000) {
+      const oldestKey = requestBuckets.keys().next().value;
+      if (!oldestKey) break;
+      requestBuckets.delete(oldestKey);
+    }
   }
 
   const current = requestBuckets.get(clientKey);
