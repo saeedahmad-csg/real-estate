@@ -96,7 +96,7 @@ export default function Testimonials() {
 
               {/* Review Text */}
               <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-charcoal leading-relaxed font-light italic">
-                "{current.text}"
+                &quot;{current.text}&quot;
               </blockquote>
 
               {/* Client Info Row */}
